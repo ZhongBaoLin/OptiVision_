@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин - OptiVision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Загальні стилі */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --success: #2ecc71;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Стилі для заголовків */
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Стилі для кнопок */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Стилі для шапки */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .search-bar {
+            display: flex;
+            width: 40%;
+            position: relative;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            padding: 10px 15px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-icon, .user-icon {
+            position: relative;
+            margin-left: 20px;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Стилі для сторінки магазину */
+        .shop-page {
+            padding: 50px 0;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            margin-bottom: 0;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-options select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .shop-content {
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Стилі для бічної панелі фільтрів */
+        .filters-sidebar {
+            flex: 0 0 280px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .filter-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .filter-content {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            margin-right: 10px;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .filter-option.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price-inputs input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .price-slider {
+            margin-bottom: 15px;
+        }
+
+        .price-slider input {
+            width: 100%;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .filter-actions .btn {
+            flex: 1;
+        }
+
+        /* Стилі для сітки товарів */
+        .products-section {
+            flex: 1;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination-btn:hover, .pagination-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Стилі для пошукових результатів */
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-result-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .search-result-img {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-result-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .search-result-info {
+            flex: 1;
+        }
+
+        .search-result-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .search-result-price {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        /* Стилі для модальних вікон */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Стилі для кошика */
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            margin-right: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: var(--light);
+            border: none;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+
+        .cart-item-remove {
+            color: var(--accent);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-summary {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        /* Стилі для сторінки товару */
+        .product-details {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .product-gallery {
+            flex: 1;
+        }
+
+        .product-main-img {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .product-main-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-thumbnails {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .product-thumb.active {
+            border-color: var(--secondary);
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 28px;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .product-options {
+            margin-bottom: 30px;
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .option-values {
+            display: flex;
+            gap: 10px;
+        }
+
+        .option-value {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-value:hover, .option-value.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .add-to-cart-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+
+        /* Стилі для футера */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 992px) {
+            .shop-content {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                flex: 1;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                order: 3;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .sort-options {
+                width: 100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .add-to-cart-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart-item-quantity {
+                margin: 10px 0;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-glasses"></i> OptiVision
+                </a>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Пошук окулярів...">
+                    <button><i class="fas fa-search"></i></button>
+                    <div class="search-results" id="searchResults">
+                        </div>
+                </div>
+                <div class="header-actions">
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="shop.html" class="active">Магазин</a></li>
+                    <li><a href="delivery.html">Доставка та оплата</a></li>
+                    <li><a href="index.html#about">Про нас</a></li>
+                    <li><a href="index.html#contact">Контакти</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="shop-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Магазин окулярів</h1>
+                <div class="sort-options">
+                    <span>Сортувати за:</span>
+                    <select id="sortSelect">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price-asc">Ціна: від низької до високої</option>
+                        <option value="price-desc">Ціна: від високої до низької</option>
+                        <option value="name-asc">Назва: А-Я</option>
+                        <option value="name-desc">Назва: Я-А</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="shop-content">
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3 class="filter-title">Категорії</h3>
+                        <div class="filter-content">
+                            <div class="filter-option">
+                                <input type="radio" id="category-all" name="category" value="all" checked>
+                                <label for="category-all">Всі окуляри</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="radio" id="category-sunglasses" name="category" value="sunglasses">
+                                <label for="category-sunglasses">Сонцезахисні</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="radio" id="category-computer" name="category" value="computer">
+                                <label for="category-computer">Комп'ютерні</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="radio" id="category-reading" name="category" value="reading">
+                                <label for="category-reading">Для читання</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Ціна</h3>
+                        <div class="filter-content">
+                            <div class="price-inputs">
+                                <input type="number" id="minPrice" placeholder="Від" min="0" value="0">
+                                <input type="number" id="maxPrice" placeholder="До" min="0" value="2000">
+                            </div>
+                            <div class="price-slider">
+                                <input type="range" id="priceRange" min="0" max="2000" step="50" value="2000">
+                            </div>
+                            <div class="price-display">
+                                Діапазон цін: <span id="priceRangeValue">0 - 2000 грн</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="btn btn-outline" id="resetFilters">Скинути</button>
+                    </div>
+                </aside>
+
+                <section class="products-section">
+                    <div class="products-grid" id="productsGrid">
+                        </div>
+
+                    <div class="pagination" id="pagination">
+                        </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>OptiVision</h3>
+                    <p>Інтернет-магазин якісних окулярів для всіх потреб. Ми пропонуємо широкий вибір моделей від провідних виробників.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Інформація</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="shop.html">Магазин</a></li>
+                        <li><a href="delivery.html">Доставка та оплата</a></li>
+                        <li><a href="index.html#about">Про нас</a></li>
+                        <li><a href="index.html#contact">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Категорії</h3>
+                    <ul class="footer-links">
+                        <li><a href="shop.html?category=sunglasses">Сонцезахисні окуляри</a></li>
+                        <li><a href="shop.html?category=computer">Комп'ютерні окуляри</a></li>
+                        <li><a href="shop.html?category=reading">Окуляри для читання</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакти</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> м. Київ, вул. Хрещатик, 1</li>
+                        <li><i class="fas fa-phone"></i> +38 (044) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@optivision.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 OptiVision. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Кошик</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items">
+                    </div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Проміжний підсумок:</span>
+                        <span id="subtotal">0 грн</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Доставка:</span>
+                        <span id="shipping">50 грн</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Загалом:</span>
+                        <span id="total">50 грн</span>
+                    </div>
+                    <button class="btn btn-accent" id="checkoutBtn">Оформити замовлення</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Оформлення замовлення</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="fullName">Повне ім'я</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="checkoutEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Адреса доставки</label>
+                        <textarea id="address" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment">Спосіб оплати</label>
+                        <select id="payment" class="form-control" required>
+                            <option value="">Оберіть спосіб оплати</option>
+                            <option value="card">Оплата карткою</option>
+                            <option value="cash">Готівкою при отриманні</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-accent">Підтвердити замовлення</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="productModalTitle">Назва товару</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="product-details">
+                    <div class="product-gallery">
+                        <div class="product-main-img">
+                            <img id="productMainImg" src="" alt="Зображення товару">
+                        </div>
+                        <div class="product-thumbnails" id="productThumbnails">
+                            </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-price" id="productModalPrice">0 грн</div>
+                        <div class="product-description" id="productModalDescription">Опис товару</div>
+                        <div class="product-options">
+                            <div class="option-group">
+                                <span class="option-label">Колір:</span>
+                                <div class="option-values" id="colorOptions">
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="add-to-cart-section">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <button class="btn btn-accent" id="addToCartFromModal">Додати до кошика</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Дані товарів - тепер 15 товарів
+        const products = [
+            {
+                id: 1,
+                name: "Сонцезахисні окуляри Aviator",
+                category: "sunglasses",
+                price: 1200,
+                brand: "Ray-Ban",
+                image: "https://luxoptica.ua/upload/iblock/d0e/dlfl6r5o2qcbl54mk7sibd2nmr5k2tiu.jpg",
+                description: "Класичні авіаторні сонцезахисні окуляри з поляризаційними лінзами. Ідеально підходять для літнього відпочинку та водних видів спорту.",
+                colors: ["Чорний", "Золотий", "Срібний"],
+                images: [
+                    "https://luxoptica.ua/upload/iblock/d0e/dlfl6r5o2qcbl54mk7sibd2nmr5k2tiu.jpg",
+                    "https://luxoptica.ua/upload/iblock/1ba/vlsza4lnq1gqw08ps7692vq2ixzlq3dq.jpg"
+                ]
+            },
+            {
+                id: 2,
+                name: "Комп'ютерні окуляри BlueBlock",
+                category: "computer",
+                price: 850,
+                brand: "Oakley",
+                image: "https://images.prom.ua/6469449688_w640_h640_ochki-kompyuternye-futlyar.jpg",
+                description: "Спеціальні окуляри для роботи за комп'ютером. Захищають очі від шкідливого синього світла екранів, зменшують втому очей.",
+                colors: ["Чорний", "Прозорий", "Коричневий"],
+                images: [
+                    "https://images.prom.ua/6469449688_w640_h640_ochki-kompyuternye-futlyar.jpg",
+                    "https://images.prom.ua/6469449684_w640_h640_ochki-kompyuternye-futlyar.jpg"
+                ]
+            },
+            {
+                id: 3,
+                name: "Окуляри для читання Reader Pro",
+                category: "reading",
+                price: 650,
+                brand: "Persol",
+                image: "https://lens.com.ua/upload/resize_cache/iblock/f92/450_450_1/Original_Expandable_Black_Front_720x_2_.png.webp",
+                description: "Зручні окуляри для читання з антибліковим покриттям. Покращують чіткість тексту та зменшують навантаження на очі.",
+                colors: ["Чорний", "Срібний", "Золотий"],
+                images: [
+                    "https://lens.com.ua/upload/resize_cache/iblock/f92/450_450_1/Original_Expandable_Black_Front_720x_2_.png.webp",
+                    "https://lens.com.ua/upload/resize_cache/iblock/6e4/450_450_1/Original_Expandable_Black_Side_720x.png.webp"
+                ]
+            },
+            {
+                id: 4,
+                name: "Сонцезахисні окуляри Wayfarer",
+                category: "sunglasses",
+                price: 1100,
+                brand: "Ray-Ban",
+                image: "https://content2.rozetka.com.ua/goods/images/big/360914331.jpg",
+                description: "Культові окуляри у стилі Wayfarer. Універсальний дизайн, який підходить як чоловікам, так і жінкам.",
+                colors: ["Чорний", "Коричневий", "Синій"],
+                images: [
+                    "https://content2.rozetka.com.ua/goods/images/big/360914331.jpg",
+                    "https://content2.rozetka.com.ua/goods/images/big/360914344.jpg"
+                ]
+            },
+            {
+                id: 5,
+                name: "Комп'ютерні окуляри VisionCare",
+                category: "computer",
+                price: 950,
+                brand: "Maui Jim",
+                image: "https://img.joomcdn.net/48198e4983636a5a27f56aa86a2f7ffd1a72c535_original.jpeg",
+                description: "Інноваційні окуляри для тривалої роботи за комп'ютером. Мають спеціальне покриття, яке блокує до 90% синього світла.",
+                colors: ["Чорний", "Срібний", "Прозорий"],
+                images: [
+                    "https://img.joomcdn.net/48198e4983636a5a27f56aa86a2f7ffd1a72c535_original.jpeg",
+                    "https://img.joomcdn.net/bd9dabfc7b030eafe5023ea2db508f1027842d98_original.jpeg"
+                ]
+            },
+            {
+                id: 6,
+                name: "Окуляри для читання ComfortRead",
+                category: "reading",
+                price: 720,
+                brand: "Persol",
+                image: "https://content2.rozetka.com.ua/goods/images/big/510346278.webp",
+                description: "Легкі та комфортні окуляри для читання з прогресивними лінзами. Ідеально підходять для тривалого використання.",
+                colors: ["Чорний", "Срібний", "Золотий"],
+                images: [
+                    "https://content2.rozetka.com.ua/goods/images/big/510346278.webp",
+                ]
+            },
+            {
+                id: 7,
+                name: "Сонцезахисні окуляри Sport",
+                category: "sunglasses",
+                price: 1350,
+                brand: "Oakley",
+                image: "https://luxoptica.ua/upload/iblock/74b/ubr1daoxxsian4j9up750puv6yqzs3qt.jpg",
+                description: "Спортивні сонцезахисні окуляри з поліпшеною фіксацією. Ідеальні для активного відпочинку та спорту.",
+                colors: ["Синій", "Чорний", "Червоний"],
+                images: [
+                    "https://luxoptica.ua/upload/iblock/74b/ubr1daoxxsian4j9up750puv6yqzs3qt.jpg",
+                    "https://luxoptica.ua/upload/iblock/6a7/ef0tid2otmil6sxwbjgp4ka44xbo98ol.jpg"
+                ]
+            },
+            {
+                id: 8,
+                name: "Комп'ютерні окуляри OfficePro",
+                category: "computer",
+                price: 890,
+                brand: "Maui Jim",
+                image: "https://i.citrus.world/imgcache/size_800/uploads/shop/1/c/1c0b7692a7626e8552759b7a5e8e37dc.jpg",
+                description: "Професійні окуляри для офісної роботи. Зменшують навантаження на очі під час тривалої роботи з документами.",
+                colors: ["Срібний", "Чорний", "Золотий"],
+                images: [
+                    "https://i.citrus.world/imgcache/size_800/uploads/shop/1/c/1c0b7692a7626e8552759b7a5e8e37dc.jpg",
+                    "https://i.citrus.world/imgcache/size_800/uploads/shop/8/3/8305798e035d4e14a326075f8b76468b.jpg"
+                ]
+            },
+            {
+                id: 9,
+                name: "Сонцезахисні окуляри Classic",
+                category: "sunglasses",
+                price: 980,
+                brand: "Ray-Ban",
+                image: "https://content2.rozetka.com.ua/goods/images/big/462327497.jpg",
+                description: "Класичні сонцезахисні окуляри з універсальним дизайном. Підходять для будь-якого стилю.",
+                colors: ["Чорний", "Коричневий"],
+                images: [
+                    "https://content2.rozetka.com.ua/goods/images/big/462327497.jpg",
+                    "https://content1.rozetka.com.ua/goods/images/big/462327504.jpg"
+                ]
+            },
+            {
+                id: 10,
+                name: "Комп'ютерні окуляри Gamer Pro",
+                category: "computer",
+                price: 1120,
+                brand: "Oakley",
+                image: "https://expertonline.com.ua/media/catalog/product/cache/45f4c84dae2e0e45d222b0b329bca36f/8/1/81_4000.webp",
+                description: "Професійні окуляри для геймерів. Зменшують втому очей під час тривалих ігрових сесій.",
+                colors: ["Чорний", "Червоний"],
+                images: [
+                    "https://expertonline.com.ua/media/catalog/product/cache/45f4c84dae2e0e45d222b0b329bca36f/8/1/81_4000.webp",
+                    "https://expertonline.com.ua/media/catalog/product/cache/45f4c84dae2e0e45d222b0b329bca36f/1/6/1663593_main.webp"
+                ]
+            },
+            {
+                id: 11,
+                name: "Окуляри для читання LightRead",
+                category: "reading",
+                price: 580,
+                brand: "Persol",
+                image: "https://img.joomcdn.net/62f24eb4e2e098ce35cc6987bf3b4652244196c6_original.jpeg",
+                description: "Легкі окуляри для читання з антирефлексним покриттям. Ідеальні для щоденного використання.",
+                colors: ["Золотий", "Срібний"],
+                images: [
+                    "https://img.joomcdn.net/62f24eb4e2e098ce35cc6987bf3b4652244196c6_original.jpeg",
+                    "https://img.joomcdn.net/a37159b190bc3d196ac36665e9913586d87373e3_original.jpeg"
+                ]
+            },
+            {
+                id: 12,
+                name: "Сонцезахисні окуляри Premium",
+                category: "sunglasses",
+                price: 1550,
+                brand: "Maui Jim",
+                image: "https://ochki.ua/wa-data/public/shop/products/90/88/348890/images/175849/175849.742x0.webp",
+                description: "Преміум сонцезахисні окуляри з поляризаційними лінзами високої якості.",
+                colors: ["Чорний", "Золотий"],
+                images: [
+                    "https://ochki.ua/wa-data/public/shop/products/90/88/348890/images/175849/175849.742x0.webp",
+                    "https://ochki.ua/wa-data/public/shop/products/90/88/348890/images/175850/175850.742x0.webp"
+                ]
+            },
+            {
+                id: 13,
+                name: "Комп'ютерні окуляри Office Plus",
+                category: "computer",
+                price: 790,
+                brand: "Ray-Ban",
+                image: "https://content1.rozetka.com.ua/goods/images/big/505313174.png",
+                description: "Окуляри для офісної роботи з покращеним захистом від синього світла.",
+                colors: ["Чорний", "Срібний"],
+                images: [
+                    "https://content1.rozetka.com.ua/goods/images/big/505313174.png"
+                ]
+            },
+            {
+                id: 14,
+                name: "Окуляри для читання Executive",
+                category: "reading",
+                price: 870,
+                brand: "Maui Jim",
+                image: "https://ochki.kiev.ua/image/cache/catalog/gotovi%20okuliary/2023/ready2gor0012-228x228.jpg",
+                description: "Елегантні окуляри для читання з дизайнерською оправою. Ідеальні для бізнес-середовища.",
+                colors: ["Чорний", "Золотий"],
+                images: [
+                    "https://ochki.kiev.ua/image/cache/catalog/gotovi%20okuliary/2023/ready2gor0012-228x228.jpg"
+                ]
+            },
+            {
+                id: 15,
+                name: "Сонцезахисні окуляри Vintage",
+                category: "sunglasses",
+                price: 1250,
+                brand: "Persol",
+                image: "https://saint-glasses.com.ua/wp-content/uploads/2025/05/dmrv20001front.webp",
+                description: "Вінтажні сонцезахисні окуляри у ретро-стилі. Для тих, хто цінує класику.",
+                colors: ["Коричневий", "Чорний"],
+                images: [
+                    "https://saint-glasses.com.ua/wp-content/uploads/2025/05/dmrv20001front.webp"
+                ]
+            }
+        ];
+
+        // Кошик
+        let cart = [];
+        let currentProduct = null;
+        let filteredProducts = [...products];
+        let currentPage = 1;
+        const productsPerPage = 6;
+
+        // DOM елементи
+        const productsGrid = document.getElementById('productsGrid');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const productModal = document.getElementById('productModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartCount = document.querySelector('.cart-count');
+        const cartItems = document.querySelector('.cart-items');
+        const subtotalElement = document.getElementById('subtotal');
+        const totalElement = document.getElementById('total');
+        const productModalTitle = document.getElementById('productModalTitle');
+        const productModalPrice = document.getElementById('productModalPrice');
+        const productModalDescription = document.getElementById('productModalDescription');
+        const productMainImg = document.getElementById('productMainImg');
+        const productThumbnails = document.getElementById('productThumbnails');
+        const colorOptions = document.getElementById('colorOptions');
+        const addToCartFromModal = document.getElementById('addToCartFromModal');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const sortSelect = document.getElementById('sortSelect');
+        const priceRange = document.getElementById('priceRange');
+        const priceRangeValue = document.getElementById('priceRangeValue');
+        const minPriceInput = document.getElementById('minPrice');
+        const maxPriceInput = document.getElementById('maxPrice');
+        const resetFiltersBtn = document.getElementById('resetFilters');
+        const pagination = document.getElementById('pagination');
+        const categoryRadios = document.querySelectorAll('input[name="category"]');
+
+        // Ініціалізація
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            setupEventListeners();
+            updateCartCount();
+            updatePriceRangeDisplay();
+            applyFilters(); // Автоматично застосовуємо фільтри при завантаженні
+        });
+
+        // Налаштування обробників подій
+        function setupEventListeners() {
+            // Відкриття/закриття модальних вікон
+            cartIcon.addEventListener('click', openCartModal);
+            checkoutBtn.addEventListener('click', openCheckoutModal);
+            
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', closeModal);
+            });
+            
+            // Закриття модальних вікон при кліку поза ними
+            window.addEventListener('click', function(event) {
+                if (event.target === cartModal) {
+                    closeModal();
+                }
+                if (event.target === checkoutModal) {
+                    closeModal();
+                }
+                if (event.target === productModal) {
+                    closeModal();
+                }
+                // Закриття результатів пошуку при кліку поза ними
+                if (!event.target.closest('.search-bar')) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Обробка форми замовлення
+            document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Дякуємо за ваше замовлення! Ми зв\'яжемося з вами найближчим часом.');
+                closeModal();
+                cart = [];
+                updateCartCount();
+                renderCartItems();
+            });
+            
+            // Додавання товару до кошика з модального вікна
+            addToCartFromModal.addEventListener('click', function() {
+                if (currentProduct) {
+                    const quantity = parseInt(document.querySelector('#productModal .quantity-input').value);
+                    addToCart(currentProduct, quantity);
+                    closeModal();
+                }
+            });
+            
+            // Пошук товарів
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim().toLowerCase();
+                
+                if (searchTerm.length > 0) {
+                    const searchResultsProducts = products.filter(product => 
+                        product.name.toLowerCase().includes(searchTerm) ||
+                        product.description.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    renderSearchResults(searchResultsProducts);
+                    searchResults.style.display = 'block';
+                } else {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Закриття результатів пошуку при втраті фокусу
+            searchInput.addEventListener('blur', function() {
+                setTimeout(() => {
+                    searchResults.style.display = 'none';
+                }, 200);
+            });
+            
+            // Сортування товарів
+            sortSelect.addEventListener('change', function() {
+                applySorting();
+            });
+            
+            // Фільтрація за ціною
+            priceRange.addEventListener('input', function() {
+                updatePriceRangeDisplay();
+                applyFilters(); // Автоматичне застосування фільтрів
+            });
+            
+            minPriceInput.addEventListener('input', function() {
+                updatePriceRangeFromInputs();
+                applyFilters(); // Автоматичне застосування фільтрів
+            });
+            
+            maxPriceInput.addEventListener('input', function() {
+                updatePriceRangeFromInputs();
+                applyFilters(); // Автоматичне застосування фільтрів
+            });
+            
+            // Категорії - радіо-кнопки
+            categoryRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    applyFilters(); // Автоматичне застосування фільтрів
+                });
+            });
+            
+            // Скидання фільтрів
+            resetFiltersBtn.addEventListener('click', resetFilters);
+        }
+
+        // Відображення товарів
+        function renderProducts() {
+            productsGrid.innerHTML = '';
+            
+            // Розрахунок товарів для поточної сторінки
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+            
+            if (productsToShow.length === 0) {
+                productsGrid.innerHTML = '<p class="no-results">Товари не знайдено</p>';
+                return;
+            }
+            
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${product.price > 1000 ? '<div class="product-badge">Преміум</div>' : ''}
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">${product.price} грн</div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline view-details" data-id="${product.id}">Детальніше</button>
+                            <button class="btn btn-accent add-to-cart" data-id="${product.id}">В кошик</button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Додавання обробників подій для кнопок товарів
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    openProductModal(productId);
+                });
+            });
+            
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const product = products.find(p => p.id === productId);
+                    addToCart(product, 1);
+                });
+            });
+            
+            // Оновлення пагінації
+            renderPagination();
+        }
+
+        // Відображення пагінації
+        function renderPagination() {
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            
+            if (totalPages <= 1) return;
+            
+            // Кнопка "Попередня"
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'pagination-btn';
+                prevBtn.innerHTML = '<';
+                prevBtn.addEventListener('click', () => {
+                    currentPage--;
+                    renderProducts();
+                });
+                pagination.appendChild(prevBtn);
+            }
+            
+            // Кнопки сторінок
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `pagination-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderProducts();
+                });
+                pagination.appendChild(pageBtn);
+            }
+            
+            // Кнопка "Наступна"
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'pagination-btn';
+                nextBtn.innerHTML = '>';
+                nextBtn.addEventListener('click', () => {
+                    currentPage++;
+                    renderProducts();
+                });
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        // Відображення результатів пошуку
+        function renderSearchResults(filteredProducts) {
+            searchResults.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">Нічого не знайдено</div>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-result-item';
+                resultItem.innerHTML = `
+                    <div class="search-result-img">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="search-result-info">
+                        <div class="search-result-title">${product.name}</div>
+                        <div class="search-result-price">${product.price} грн</div>
+                    </div>
+                `;
+                resultItem.addEventListener('click', function() {
+                    openProductModal(product.id);
+                    searchResults.style.display = 'none';
+                    searchInput.value = '';
+                });
+                searchResults.appendChild(resultItem);
+            });
+        }
+
+        // Відкриття модального вікна кошика
+        function openCartModal() {
+            renderCartItems();
+            cartModal.style.display = 'block';
+        }
+
+        // Відкриття модального вікна оформлення замовлення
+        function openCheckoutModal() {
+            cartModal.style.display = 'none';
+            checkoutModal.style.display = 'block';
+        }
+
+        // Відкриття модального вікна товару
+        function openProductModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            
+            if (currentProduct) {
+                productModalTitle.textContent = currentProduct.name;
+                productModalPrice.textContent = `${currentProduct.price} грн`;
+                productModalDescription.textContent = currentProduct.description;
+                productMainImg.src = currentProduct.image;
+                
+                // Очищення та додавання мініатюр
+                productThumbnails.innerHTML = '';
+                currentProduct.images.forEach((image, index) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = `product-thumb ${index === 0 ? 'active' : ''}`;
+                    thumb.innerHTML = `<img src="${image}" alt="Мініатюра ${index + 1}">`;
+                    thumb.addEventListener('click', function() {
+                        document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        productMainImg.src = image;
+                    });
+                    productThumbnails.appendChild(thumb);
+                });
+                
+                // Очищення та додавання опцій кольору
+                colorOptions.innerHTML = '';
+                currentProduct.colors.forEach((color, index) => {
+                    const colorOption = document.createElement('div');
+                    colorOption.className = `option-value ${index === 0 ? 'active' : ''}`;
+                    colorOption.textContent = color;
+                    colorOption.addEventListener('click', function() {
+                        document.querySelectorAll('.option-value').forEach(o => o.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                    colorOptions.appendChild(colorOption);
+                });
+                
+                // Скидання кількості до 1
+                document.querySelector('#productModal .quantity-input').value = 1;
+                
+                productModal.style.display = 'block';
+            }
+        }
+
+        // Закриття модальних вікон
+        function closeModal() {
+            cartModal.style.display = 'none';
+            checkoutModal.style.display = 'none';
+            productModal.style.display = 'none';
+        }
+
+        // Додавання товару до кошика
+        function addToCart(product, quantity) {
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: quantity
+                });
+            }
+            
+            updateCartCount();
+            showAddToCartNotification(product.name);
+        }
+
+        // Оновлення лічильника кошика
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Відображення товарів у кошику
+        function renderCartItems() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Кошик порожній</p>';
+                subtotalElement.textContent = '0 грн';
+                totalElement.textContent = '50 грн';
+                return;
+            }
+            
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-img">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${item.price} грн</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                        <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.id}">
+                        <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                    </div>
+                    <button class="cart-item-remove" data-id="${item.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Додавання обробників подій для кнопок кошика
+            document.querySelectorAll('.cart-item-quantity .minus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    updateCartItemQuantity(itemId, -1);
+                });
+            });
+            
+            document.querySelectorAll('.cart-item-quantity .plus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    updateCartItemQuantity(itemId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.cart-item-quantity .quantity-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const newQuantity = parseInt(this.value);
+                    if (newQuantity < 1) {
+                        this.value = 1;
+                        return;
+                    }
+                    updateCartItemQuantity(itemId, 0, newQuantity);
+                });
+            });
+            
+            document.querySelectorAll('.cart-item-remove').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(itemId);
+                });
+            });
+            
+            const shipping = 50;
+            const total = subtotal + shipping;
+            
+            subtotalElement.textContent = `${subtotal} грн`;
+            totalElement.textContent = `${total} грн`;
+        }
+
+        // Оновлення кількості товару в кошику
+        function updateCartItemQuantity(itemId, change, newQuantity = null) {
+            const item = cart.find(item => item.id === itemId);
+            
+            if (item) {
+                if (newQuantity !== null) {
+                    item.quantity = newQuantity;
+                } else {
+                    item.quantity += change;
+                }
+                
+                if (item.quantity < 1) {
+                    removeFromCart(itemId);
+                    return;
+                }
+                
+                updateCartCount();
+                renderCartItems();
+            }
+        }
+
+        // Видалення товару з кошика
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartCount();
+            renderCartItems();
+        }
+
+        // Оновлення відображення діапазону цін
+        function updatePriceRangeDisplay() {
+            const value = priceRange.value;
+            priceRangeValue.textContent = `0 - ${value} грн`;
+            
+            // Оновлення полів введення
+            if (!minPriceInput.value) minPriceInput.value = 0;
+            maxPriceInput.value = value;
+        }
+
+        // Оновлення повзунка цін з полів введення
+        function updatePriceRangeFromInputs() {
+            const min = parseInt(minPriceInput.value) || 0;
+            const max = parseInt(maxPriceInput.value) || 2000;
+            
+            if (max > 2000) {
+                maxPriceInput.value = 2000;
+                priceRange.value = 2000;
+            } else {
+                priceRange.value = max;
+            }
+            
+            priceRangeValue.textContent = `${min} - ${maxPriceInput.value} грн`;
+        }
+
+        // Застосування фільтрів
+        function applyFilters() {
+            // Отримання обраної категорії
+            const selectedCategory = document.querySelector('input[name="category"]:checked').value;
+            
+            // Отримання діапазону цін
+            const minPrice = parseInt(minPriceInput.value) || 0;
+            const maxPrice = parseInt(maxPriceInput.value) || 2000;
+            
+            // Фільтрація товарів
+            filteredProducts = products.filter(product => {
+                // Фільтрація за категорією
+                if (selectedCategory !== 'all' && product.category !== selectedCategory) {
+                    return false;
+                }
+                
+                // Фільтрація за ціною
+                if (product.price < minPrice || product.price > maxPrice) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Скидання на першу сторінку
+            currentPage = 1;
+            
+            // Застосування сортування
+            applySorting();
+        }
+
+        // Застосування сортування
+        function applySorting() {
+            const sortValue = sortSelect.value;
+            
+            let sortedProducts = [...filteredProducts];
+            
+            switch(sortValue) {
+                case 'price-asc':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'name-desc':
+                    sortedProducts.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+                default:
+                    // За замовчуванням - без сортування
+                    break;
+            }
+            
+            filteredProducts = sortedProducts;
+            renderProducts();
+        }
+
+        // Скидання фільтрів
+        function resetFilters() {
+            // Скидання категорій
+            document.getElementById('category-all').checked = true;
+            
+            // Скидання цін
+            minPriceInput.value = '0';
+            maxPriceInput.value = '2000';
+            priceRange.value = 2000;
+            updatePriceRangeDisplay();
+            
+            // Скидання сортування
+            sortSelect.value = 'default';
+            
+            // Відображення всіх товарів
+            filteredProducts = [...products];
+            currentPage = 1;
+            renderProducts();
+        }
+
+        // Сповіщення про додавання до кошика
+        function showAddToCartNotification(productName) {
+            // Створення сповіщення
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--success);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 4px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1001;
+                animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s forwards;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i> ${productName} додано до кошика
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Видалення сповіщення через 3 секунди
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Додавання CSS анімації для сповіщення
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
